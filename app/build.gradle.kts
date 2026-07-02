@@ -65,7 +65,6 @@ configure<ApplicationExtension> {
     buildTypes {
         debug {
             isMinifyEnabled = false
-            isShrinkResources = false
         }
         release {
             isMinifyEnabled = true
