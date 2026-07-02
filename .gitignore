@@ -35,6 +35,10 @@ local.properties
 *.keystore
 *.p12
 *.key
+*.pem
+*.der
+*.crt
+signing/
 **/google-services.json
 
 # OS files
