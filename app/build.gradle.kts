@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.ApplicationExtension
 import java.util.Properties
 
 plugins {
@@ -8,7 +9,7 @@ plugins {
     alias(libs.plugins.aboutlibraries)
 }
 
-android {
+configure<ApplicationExtension> {
     namespace = "dev.fiaz.calculator"
     compileSdk = 37
 
@@ -22,7 +23,7 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
         }
 
         vectorDrawables {
@@ -93,6 +94,10 @@ android {
         resources {
             excludes.add("/META-INF/{AL2.0,LGPL2.1}")
         }
+        jniLibs {
+            keepDebugSymbols.add("**/libandroidx.graphics.path.so")
+            keepDebugSymbols.add("**/libdatastore_shared_counter.so")
+        }
     }
 }
 
@@ -101,7 +106,8 @@ kotlin {
 }
 
 hilt {
-    enableAggregatingTask = true
+    // Setting to false to fix: Configuration 'debugCompileClasspath' was resolved during configuration time.
+    enableAggregatingTask = false
 }
 
 dependencies {
