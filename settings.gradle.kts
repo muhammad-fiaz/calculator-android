@@ -1,3 +1,6 @@
+@file:Suppress("UnstableApiUsage")
+
+
 pluginManagement {
     repositories {
         google {
@@ -24,3 +27,5 @@ dependencyResolutionManagement {
 
 rootProject.name = "calculator"
 include(":app")
+
+enableFeaturePreview("NO_IMPLICIT_LOOKUP_IN_PARENT_PROJECTS")
