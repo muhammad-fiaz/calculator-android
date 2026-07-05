@@ -1,8 +1,6 @@
 <div align="center">
 
-<img width="200" height="200" alt="Calculator Logo" src="app/src/main/playstore.png" />
-
-<h1>Calculator Android</h1>
+<img  alt="app banner" src="https://github.com/user-attachments/assets/29d19857-3b0d-4e77-b3d4-6f9c3a43a392" />
 
 [![GitHub issues](https://img.shields.io/github/issues/muhammad-fiaz/Calculator-Android)](https://github.com/muhammad-fiaz/Calculator-Android/issues)
 [![GitHub pull requests](https://img.shields.io/github/issues-pr/muhammad-fiaz/Calculator-Android)](https://github.com/muhammad-fiaz/Calculator-Android/pulls)
