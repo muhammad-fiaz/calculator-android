@@ -1,4 +1,3 @@
-import com.android.build.api.dsl.ApplicationExtension
 import java.util.Properties
 
 plugins {
@@ -9,7 +8,7 @@ plugins {
     alias(libs.plugins.aboutlibraries)
 }
 
-configure<ApplicationExtension> {
+android {
     namespace = "dev.fiaz.calculator"
     compileSdk = 37
 
@@ -23,7 +22,7 @@ configure<ApplicationExtension> {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
-            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64"))
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
         }
 
         vectorDrawables {
@@ -42,19 +41,18 @@ configure<ApplicationExtension> {
         buildConfigField("String", "SPONSOR_URL", "\"https://github.com/sponsors/muhammad-fiaz\"")
     }
 
-    val localProperties = Properties()
-    val localPropertiesFile = rootProject.file("local.properties")
-    if (localPropertiesFile.exists()) {
-        localPropertiesFile.inputStream().use {
-            localProperties.load(it)
-        }
-    }
-
     signingConfigs {
-        create("uploadConfig") {
+        register("uploadConfig") {
+            val localProperties = Properties()
+            val localPropertiesFile = layout.projectDirectory.file("../local.properties").asFile
+            if (localPropertiesFile.exists()) {
+                localPropertiesFile.inputStream().use {
+                    localProperties.load(it)
+                }
+            }
             val fileProp = localProperties.getProperty("signing.upload.storeFile")
             if (fileProp != null) {
-                storeFile = rootProject.file(fileProp)
+                storeFile = layout.projectDirectory.file("../$fileProp").asFile
                 storePassword = localProperties.getProperty("signing.upload.storePassword")
                 keyAlias = localProperties.getProperty("signing.upload.keyAlias")
                 keyPassword = localProperties.getProperty("signing.upload.keyPassword")
@@ -73,9 +71,11 @@ configure<ApplicationExtension> {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            val fileProp = localProperties.getProperty("signing.upload.storeFile")
-            if (fileProp != null) {
-                signingConfig = signingConfigs.getByName("uploadConfig")
+            
+            signingConfig = signingConfigs.getByName("uploadConfig")
+
+            ndk {
+                debugSymbolLevel = "full"
             }
         }
     }
@@ -94,7 +94,6 @@ configure<ApplicationExtension> {
             excludes.add("/META-INF/{AL2.0,LGPL2.1}")
         }
     }
-    ndkVersion = "28.0.12674033"
 }
 
 kotlin {
