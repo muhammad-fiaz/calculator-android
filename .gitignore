@@ -47,3 +47,5 @@ Thumbs.db
 
 # Log files
 *.log
+config.bat
+node_modules
