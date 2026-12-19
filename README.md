@@ -11,9 +11,8 @@
 
 [![GitHub maintainer](https://img.shields.io/badge/maintainer-Muhammad%20Fiaz-blue)](https://github.com/muhammad-fiaz)
 [![GitHub followers](https://img.shields.io/github/followers/muhammad-fiaz?label=Follow)](https://github.com/muhammad-fiaz?tab=followers)
-[![GitHub sponsor](https://img.shields.io/badge/sponsor-Muhammad%20Fiaz-blue)](https://github.com/sponsors/muhammad-fiaz)
 [![Get it on Google Play](https://img.shields.io/badge/Get%20it%20on-Google%20Play-brightgreen)](https://play.google.com/store/apps/details?id=dev.fiaz.calculator)
-
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -59,28 +58,28 @@ Calculator is your essential tool for all your mathematical needs. With a clean 
 ### Quick Setup
 
 1. **Clone the repository**
-   ```bash
-   git clone https://github.com/muhammad-fiaz/Calculator-Android.git
-   cd Calculator-Android
-   ```
+ ```bash
+ git clone https://github.com/muhammad-fiaz/Calculator-Android.git
+ cd Calculator-Android
+ ```
 
 2. **Open in Android Studio**
-   - File → Open → Select the project directory
-   - Wait for Gradle sync to complete
+ - File → Open → Select the project directory
+ - Wait for Gradle sync to complete
 
 3. **Configure Signing** (for release builds)
-   - Create `app/signing.properties` (gitignored):
-     ```properties
-     storeFile=upload-keystore.jks
-     storePassword=your-store-password
-     keyAlias=your-key-alias
-     keyPassword=your-key-password
-     ```
-   - Place your keystore at `app/upload-keystore.jks`
+ - Create `app/signing.properties` (gitignored):
+ ```properties
+ storeFile=upload-keystore.jks
+ storePassword=your-store-password
+ keyAlias=your-key-alias
+ keyPassword=your-key-password
+ ```
+ - Place your keystore at `app/upload-keystore.jks`
 
 4. **Run the app**
-   - Connect an Android device or start an emulator
-   - Click **Run** ▶️ or press `Shift+F10`
+ - Connect an Android device or start an emulator
+ - Click **Run** ▶ or press `Shift+F10`
 
 ### Build Commands
 
@@ -213,18 +212,18 @@ The project includes pre-configured Android signing for release builds:
 #### Setting up Signing for Release
 
 1. **Generate new keystore**:
-   ```bash
-   cd app
-   keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-   ```
+ ```bash
+ cd app
+ keytool -genkey -v -keystore upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+ ```
 
 2. **Create signing.properties**:
-   ```properties
-   storeFile=upload-keystore.jks
-   storePassword=your-store-password
-   keyAlias=upload
-   keyPassword=your-key-password
-   ```
+ ```properties
+ storeFile=upload-keystore.jks
+ storePassword=your-store-password
+ keyAlias=upload
+ keyPassword=your-key-password
+ ```
 
 ### Build Variants
 
@@ -236,18 +235,18 @@ The project includes pre-configured Android signing for release builds:
 ### Deployment to Google Play Store
 
 1. **Build App Bundle**:
-   ```bash
-   ./gradlew bundleRelease
-   ```
+ ```bash
+ ./gradlew bundleRelease
+ ```
 
 2. **Upload to Play Console**:
-   - Go to [Google Play Console](https://play.google.com/console/)
-   - Create new release
-   - Upload `app/build/outputs/bundle/release/app-release.aab`
+ - Go to [Google Play Console](https://play.google.com/console/)
+ - Create new release
+ - Upload `app/build/outputs/bundle/release/app-release.aab`
 
 3. **Configure Play Integrity** (already integrated):
-   - Enable API in Google Cloud Console
-   - Configure integrity tokens in Play Console
+ - Enable API in Google Cloud Console
+ - Configure integrity tokens in Play Console
 
 ## App Icon & Branding
 
@@ -270,9 +269,9 @@ Place the following files in the appropriate `res/mipmap-*` directories:
 1. **Replace icon files** in `app/src/main/res/mipmap-*/` directories
 2. **Update playstore.png** for Play Store listing
 3. **Regenerate adaptive icons** using Android Studio:
-   - Right-click `res` → New → Image Asset
-   - Select "Launcher Icons (Adaptive and Legacy)"
-   - Choose your source asset
+ - Right-click `res` → New → Image Asset
+ - Select "Launcher Icons (Adaptive and Legacy)"
+ - Choose your source asset
 
 ## Testing
 
@@ -407,11 +406,11 @@ adb uninstall dev.fiaz.calculator
 
 ## Platform Support
 
-- ✅ **Android** (API 23+ / Android 6.0+)
-- ✅ **Phones** (all screen sizes)
-- ✅ **Tablets** (responsive layouts)
-- ✅ **Foldables** (adaptive layouts)
-- ✅ **Chrome OS** (Android apps support)
+- **Android** (API 23+ / Android 6.0+)
+- **Phones** (all screen sizes)
+- **Tablets** (responsive layouts)
+- **Foldables** (adaptive layouts)
+- **Chrome OS** (Android apps support)
 
 ## Contributing
 
@@ -435,14 +434,18 @@ We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.
 
 This project is licensed under the Apache License 2.0 - see the [LICENSE](LICENSE) file for details.
 
-## Support
+## Community
 
 If you found this project helpful, please consider:
-- ⭐ Starring the repository
-- 🐛 Reporting bugs
-- 💡 Suggesting new features
-- 🤝 Contributing to the code
+- Starring the repository
+- Reporting bugs
+- Suggesting new features
+- Contributing to the code
 
 ---
 
 **Made with Kotlin & Jetpack Compose**
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
